@@ -6,7 +6,6 @@ import '../styles/global.css';
 import '../styles/animations.css';
 import { DEFAULT_LANGUAGE } from '../i18n/translations';
 import defaultOgImage from '../assets/images/og.png';
-import SpeedInsights from "@vercel/speed-insights/astro"
 
 interface Props {
   title: string;
@@ -44,7 +43,6 @@ const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || 'marynych.ivan@iclo
     <meta charset="UTF-8" />
     <meta name="description" content={metaDescription} />
     <GoogleAnalytics />
-    <SpeedInsights />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
