@@ -41,4 +41,5 @@ export const OPENSOURCE_PROJECTS: RepoConfig[] = [
   { owner: 'NousResearch',   repo: 'hermes-agent',  displayName: 'Hermes Agent',  registry: null, type: 'contributed to' },
   { owner: 'moonlight-lupin', repo: 'agent-skills',   displayName: 'Hermes Agent Skills', registry: null, type: 'contributed to' },
   { owner: 'igorkasyanchuk', repo: 'talk_to_your_app', displayName: 'talk_to_your_app', registry: 'rubygems', packageName: 'talk_to_your_app', type: 'contributed to' },
+  { owner: 'libracoder',     repo: 'kiri',           displayName: 'Kiri',           registry: null, type: 'contributed to' },
 ];
