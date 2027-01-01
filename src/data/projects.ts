@@ -43,7 +43,7 @@ export const PROJECTS: Project[] = [
     slug: 'snowed',
     title: 'Snowed',
     summary: 'Desktop app for Mac and Windows: snow falls over your screen and piles up on windows, the Dock and the taskbar.',
-    description: 'Snowed brings winter to a Mac or Windows desktop. Soft snow falls over the screen, piles up on window edges, the Dock and the taskbar, and slides off when you drag or shake a window. Hold Shift to roll snowballs and build snowmen, and every click still goes through to the window underneath. I designed, built and sell it myself: the native app in Rust, the website, the checkout and the licence server.',
+    description: 'Snowed brings winter to a Mac or Windows desktop. Soft snow falls over the screen, piles up on window edges, the Dock and the taskbar, and slides off when you drag or shake a window. Hold Shift to roll snowballs and build snowmen; the rest of the time, every click goes through to the window underneath. I designed, built and sell it myself: the native app in Rust, the website, the checkout and the licence server.',
     type: 'product',
     roles: ['Product', 'UI/UX', 'Full-stack', 'DevOps'],
     stack: ['Rust', 'Metal', 'Direct2D', 'Astro', 'TypeScript', 'Paddle'],
