@@ -17,6 +17,24 @@ export default {
     },
   },
   projects: "Проєкти",
+  projectsPage: {
+    title: "Проєкти",
+    subtitle: "Продукти та клієнтські роботи",
+    filterLabel: "Фільтр за роллю",
+    all: "Усі",
+    shown: "Показано карток",
+    productsTitle: "Мої продукти",
+    projectsTitle: "Клієнтські та командні проєкти",
+    projectsDescription: "Роботи для клієнтів і команд. Теги ролей показують, за що я відповідав.",
+    role: "Роль",
+    stack: "Стек",
+    empty: "У цьому розділі ще нічого немає з такою роллю.",
+    showAll: "Показати всі",
+    meta: {
+      title: "Проєкти та продукти: що я створив і яка була моя роль",
+      description: "Продукти, які Іван Маринич створює та продає, і клієнтські проєкти. Фільтр за роллю: UI/UX, frontend, backend, full-stack, DevOps або product.",
+    },
+  },
   contact: "Контакти",
   contactTitle: "Давайте працювати разом",
   blog: {
@@ -54,6 +72,7 @@ export default {
   downloadCV: "Завантажити резюме",
   nav: {
     home: "Головна",
+    projects: "Проєкти",
     blog: "Блог",
     openSource: "Відкритий код",
   },

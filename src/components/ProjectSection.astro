@@ -1,0 +1,30 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import type { Project } from '../data/projects';
+
+interface Props {
+  id: string;
+  title: string;
+  description: string;
+  projects: Project[];
+  t: any;
+}
+
+const { id, title, description, projects, t } = Astro.props;
+---
+
+{projects.length > 0 && (
+  <section id={id} class="pj-section" aria-labelledby={`${id}-title`} data-project-section>
+    <h2 id={`${id}-title`} class="pj-section-title">{title}</h2>
+    <p class="pj-section-desc">{description}</p>
+
+    <div class="pj-list">
+      {projects.map(p => <ProjectCard project={p} t={t} />)}
+    </div>
+
+    <div class="pj-empty" data-project-empty hidden>
+      <p>{t.projectsPage.empty}</p>
+      <button type="button" class="pj-reset" data-role-reset>{t.projectsPage.showAll}</button>
+    </div>
+  </section>
+)}

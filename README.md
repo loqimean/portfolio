@@ -59,6 +59,15 @@ npm preview
 2. **Skills**: Modify the skills section in `/src/pages/index.astro`
 3. **Contact Links**: Update email, GitHub, and LinkedIn URLs in `/src/pages/index.astro`
 
+### Add a Project or Product
+
+The `/projects` page renders from one file: `src/data/projects.ts`. Add an object to `PROJECTS`; the card, section, and role filter update on their own.
+
+- `type: 'product'` puts the card in My Products, `type: 'project'` in client and team projects
+- `url`, `image`, `year`, and `status` are optional
+- `hidden: true` keeps a card off the site; preview it with `PUBLIC_SHOW_HIDDEN=1 pnpm dev`
+- To add a role, extend `ROLES` in the same file
+
 ### Contact Form Setup
 
 The contact form uses [Formspree](https://formspree.io) to send submissions to your email. Without configuration, the "Contact Me" button falls back to a `mailto:` link.

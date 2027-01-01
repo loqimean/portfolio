@@ -16,6 +16,7 @@ const t = getTranslations(currentLang);
 
 const NAV_LINKS = [
   { label: t.nav.home,       href: getLocalizedPath(currentLang) },
+  { label: t.nav.projects,   href: '/projects' },
   { label: t.nav.blog,       href: '/blog' },
   { label: t.nav.openSource, href: '/opensource' },
 ];
@@ -38,7 +39,7 @@ const isHomePage = normalizePath(Astro.url.pathname) === normalizePath(getLocali
       </a>
 
       <!-- Desktop nav links -->
-      <div class="hidden md:flex items-center gap-4 uppercase">
+      <div class="hidden md:flex items-center gap-4 uppercase whitespace-nowrap">
         {NAV_LINKS.map(({ label, href }) => <NavLink {label} {href} />)}
       </div>
 
@@ -51,7 +52,8 @@ const isHomePage = normalizePath(Astro.url.pathname) === normalizePath(getLocali
           title={t.contact}
         >
           <i class="icon-[jam--envelope] size-6"></i>
-          <span>{t.contact}</span>
+          <!-- Icon only on tablets, where the nav needs the room -->
+          <span class="sr-only lg:not-sr-only">{t.contact}</span>
         </a>
 
         {isHomePage && <LanguageSwitcher currentLang={currentLang} />}

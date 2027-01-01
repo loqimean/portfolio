@@ -17,6 +17,24 @@ export default {
     },
   },
   projects: "Proyectos",
+  projectsPage: {
+    title: "Proyectos",
+    subtitle: "Productos y trabajo para clientes",
+    filterLabel: "Filtrar por rol",
+    all: "Todos",
+    shown: "Tarjetas visibles",
+    productsTitle: "Mis productos",
+    projectsTitle: "Proyectos para clientes y equipos",
+    projectsDescription: "Trabajo para clientes y equipos. Las etiquetas de rol muestran de qué fui responsable.",
+    role: "Rol",
+    stack: "Stack",
+    empty: "Aún no hay nada con este rol en esta sección.",
+    showAll: "Mostrar todo",
+    meta: {
+      title: "Proyectos y productos: qué construí y cuál fue mi rol",
+      description: "Productos que Ivan Marynych crea y vende, y proyectos para clientes. Filtra por rol: UI/UX, frontend, backend, full-stack, DevOps o product.",
+    },
+  },
   contact: "Contacto",
   contactTitle: "Trabajemos juntos",
   blog: {
@@ -55,6 +73,7 @@ export default {
   downloadCV: "Descargar CV",
   nav: {
     home: "Inicio",
+    projects: "Proyectos",
     blog: "Blog",
     openSource: "Código Abierto",
   },

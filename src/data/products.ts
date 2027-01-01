@@ -47,7 +47,7 @@ export function visibleProducts(): Product[] {
 }
 
 /** Outbound link tagged for analytics; `placement` becomes utm_content. */
-export function productLink(p: Product, placement: string): string {
+export function productLink(p: Pick<Product, 'id' | 'url'>, placement: string): string {
   const utm = new URLSearchParams({
     utm_source: 'portfolio', utm_medium: 'referral', utm_campaign: p.id, utm_content: placement,
   });

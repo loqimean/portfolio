@@ -17,6 +17,24 @@ export default {
     },
   },
   projects: "Projects",
+  projectsPage: {
+    title: "Projects",
+    subtitle: "Products & Client Work",
+    filterLabel: "Filter by role",
+    all: "All",
+    shown: "Cards shown",
+    productsTitle: "My Products",
+    projectsTitle: "Client and team projects",
+    projectsDescription: "Work I did for clients and teams. The role tags show what I was responsible for.",
+    role: "Role",
+    stack: "Stack",
+    empty: "Nothing with this role in this section yet.",
+    showAll: "Show all",
+    meta: {
+      title: "Projects and products: what I built and my role in each",
+      description: "Products Ivan Marynych builds and sells, plus client projects. Filter by role: UI/UX, frontend, backend, full-stack, DevOps, or product.",
+    },
+  },
   contact: "Contact me",
   contactTitle: "Let's work togeeeether",
   blog: {
@@ -96,6 +114,7 @@ export default {
   },
   nav: {
     home: "Home",
+    projects: "Projects",
     blog: "Blog",
     openSource: "Open Source",
   },
