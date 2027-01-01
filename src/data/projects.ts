@@ -42,39 +42,18 @@ export const PROJECTS: Project[] = [
   {
     slug: 'snowed',
     title: 'Snowed',
-    summary: 'Soft snow that falls over your desktop and piles up on your windows.',
-    description: 'A desktop app for macOS and Windows. Snow settles on windows, the Dock, and the taskbar. Shake it off, roll snowballs, and build snowmen.',
+    summary: 'Desktop app for Mac and Windows: snow falls over your screen and piles up on windows, the Dock and the taskbar.',
+    description: 'Snowed brings winter to a Mac or Windows desktop. Soft snow falls over the screen, piles up on window edges, the Dock and the taskbar, and slides off when you drag or shake a window. Hold Shift to roll snowballs and build snowmen, and every click still goes through to the window underneath. I designed, built and sell it myself: the native app in Rust, the website, the checkout and the licence server.',
     type: 'product',
-    roles: ['Product', 'UI/UX', 'Full-stack'],
-    stack: ['Rust', 'TypeScript'],
+    roles: ['Product', 'UI/UX', 'Full-stack', 'DevOps'],
+    stack: ['Rust', 'Metal', 'Direct2D', 'Astro', 'TypeScript', 'Paddle'],
     url: 'https://snowed.app/',
-    image: { src: SnowedImage, alt: 'Snow piled up on app windows and the Dock of a Mac desktop' },
+    image: {
+      src: SnowedImage,
+      alt: "Snowed app promo showing its blue snowflake icon and name beside a Mac desktop with a snowy cabin wallpaper, where snow piles on a TextEdit window reading 'Let it snow.', a Calculator window, and the Dock.",
+    },
+    year: 2026,
     status: 'live',
-  },
-
-  // Placeholders for checking the layout. Replace them with real projects.
-  {
-    slug: 'placeholder-full',
-    title: 'Placeholder: every text field',
-    summary: 'Placeholder summary. One sentence on what the project is and who uses it, up to 140 characters long.',
-    description: 'Placeholder description. The first sentence names the problem. The second explains the solution. The third says what Ivan did on the project.',
-    type: 'project',
-    roles: ['Backend', 'DevOps'],
-    stack: ['Ruby on Rails', 'PostgreSQL', 'Redis', 'Docker'],
-    url: 'https://example.com/',
-    year: 2025,
-    status: 'live',
-    hidden: true,
-  },
-  {
-    slug: 'placeholder-minimal',
-    title: 'Placeholder: required fields only',
-    summary: 'Placeholder summary for a project with no link, image, year, or status.',
-    description: 'Placeholder description. The card keeps its shape when optional fields are missing.',
-    type: 'project',
-    roles: ['Frontend', 'UI/UX'],
-    stack: ['React', 'TypeScript'],
-    hidden: true,
   },
 ];
 

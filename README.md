@@ -66,7 +66,9 @@ The `/projects` page renders from one file: `src/data/projects.ts`. Add an objec
 - `type: 'product'` puts the card in My Products, `type: 'project'` in client and team projects
 - `url`, `image`, `year`, and `status` are optional
 - `hidden: true` keeps a card off the site; preview it with `PUBLIC_SHOW_HIDDEN=1 pnpm dev`
+- Put images in `src/assets/images/products/`, import them in the data file, and always write `alt`; a card without an image renders as text only
 - To add a role, extend `ROLES` in the same file
+- The home page and blog promo read a separate list, `src/data/products.ts`, with its own `hidden` flag
 
 ### Contact Form Setup
 
