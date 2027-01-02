@@ -63,10 +63,10 @@ npm preview
 
 The `/projects` page renders from one file: `src/data/projects.ts`. Add an object to `PROJECTS`; the card, section, and role filter update on their own.
 
-- `type: 'product'` puts the card in My Products, `type: 'project'` in client and team projects
-- `url`, `image`, `year`, and `status` are optional
+- `type: 'product'` puts the card in My products, `'client'` and `'team'` in client and team projects
+- `url`, `image`, `year`, `ongoing`, and `status` are optional; `ongoing: true` turns "2022" into "Since 2022"
 - `hidden: true` keeps a card off the site; preview it with `PUBLIC_SHOW_HIDDEN=1 pnpm dev`
-- Put images in `src/assets/images/products/`, import them in the data file, and always write `alt`; a card without an image renders as text only
+- Put covers in `src/assets/images/projects/` (4:3, or 16:10 for a product), import them in the data file, and always write `alt`
 - To add a role, extend `ROLES` in the same file
 - The home page and blog promo read a separate list, `src/data/products.ts`, with its own `hidden` flag
 
