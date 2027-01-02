@@ -1,7 +1,5 @@
 import type { ImageMetadata } from 'astro';
 import MriyDiyImage from '../assets/images/projects/mriydiy.webp';
-import OsvitaNovaImage from '../assets/images/projects/osvitanova.webp';
-import SchoolNavigatorImage from '../assets/images/projects/school-navigator.webp';
 import SnowedImage from '../assets/images/projects/snowed.webp';
 import { productLink } from './products';
 
@@ -61,22 +59,6 @@ export const PROJECTS: Project[] = [
     status: 'live',
   },
   {
-    slug: 'school-navigator',
-    title: 'School Navigator',
-    summary: 'Catalogue of schools, kindergartens, camps, courses and events for families. I wrote most of the code.',
-    type: 'client',
-    roles: ['Full-stack', 'DevOps'],
-    stack: ['Ruby on Rails', 'PostgreSQL', 'Elasticsearch', 'Hotwire', 'Tailwind CSS', 'Docker'],
-    url: 'https://schoolnavigator.com.ua/',
-    image: {
-      src: SchoolNavigatorImage,
-      alt: 'School Navigator search page in Ukrainian: a search field, a map with pins, filters by type and a list of schools and kindergartens.',
-    },
-    year: 2022,
-    ongoing: true,
-    status: 'live',
-  },
-  {
     slug: 'mriydiy',
     title: 'MriyDiy',
     summary: 'Bilingual site of an education charity and the admin panel it runs on. I did the design, code and deployment.',
@@ -89,22 +71,6 @@ export const PROJECTS: Project[] = [
       alt: 'MriyDiy site section titled Eight regions of Ukraine, with a list of regions next to a map that highlights them.',
     },
     year: 2026,
-    status: 'live',
-  },
-  {
-    slug: 'osvitanova',
-    title: 'OsvitaNova',
-    summary: 'Education news portal with a catalogue, events and vacancies. I work on it full-stack as part of a team.',
-    type: 'team',
-    roles: ['Full-stack'],
-    stack: ['Ruby on Rails', 'PostgreSQL', 'Elasticsearch', 'Hotwire', 'Tailwind CSS'],
-    url: 'https://osvitanova.com.ua/',
-    image: {
-      src: OsvitaNovaImage,
-      alt: 'OsvitaNova catalogue in Ukrainian: a search field, filters by age group and country, and a list of education centres with ratings.',
-    },
-    year: 2024,
-    ongoing: true,
     status: 'live',
   },
 ];

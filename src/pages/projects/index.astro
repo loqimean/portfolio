@@ -29,8 +29,8 @@ const projects = all.filter(p => p.type !== 'product');
 
     <div class="os-content pj-content">
       <div class="os-content-inner pj-wide">
-        {/* One card has nothing to filter */}
-        {all.length > 1 && <RoleFilter roles={usedRoles(all)} total={all.length} t={t} />}
+        {/* With one or two cards there is nothing worth filtering */}
+        {all.length > 2 && <RoleFilter roles={usedRoles(all)} total={all.length} t={t} />}
 
         <ProjectSection id="my-products" title={t.projectsPage.productsTitle} projects={products} t={t} />
         <ProjectSection id="client-projects" title={t.projectsPage.projectsTitle} projects={projects} t={t} />
