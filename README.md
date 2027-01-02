@@ -64,7 +64,7 @@ npm preview
 The `/projects` page renders from one file: `src/data/projects.ts`. Add an object to `PROJECTS`; the card, section, and role filter update on their own.
 
 - `type: 'product'` puts the card in My products, `'client'` and `'team'` in client and team projects
-- `url`, `image`, `year`, `ongoing`, and `status` are optional; `ongoing: true` turns "2022" into "Since 2022"
+- `url`, `year`, `ongoing`, and `status` are optional; `ongoing: true` turns "2022" into "Since 2022", and `status` shows only when it isn't `live`
 - `hidden: true` keeps a card off the site; preview it with `PUBLIC_SHOW_HIDDEN=1 pnpm dev`
 - Put covers in `src/assets/images/projects/` (4:3, or 16:10 for a product), import them in the data file, and always write `alt`
 - To add a role, extend `ROLES` in the same file

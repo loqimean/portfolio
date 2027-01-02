@@ -30,7 +30,7 @@ export interface Project {
   stack: string[];
   url?: string;
   /** 16:10 for a product, 4:3 for everything else. */
-  image?: { src: ImageMetadata; alt: string };
+  image: { src: ImageMetadata; alt: string };
   year?: number;
   /** Still working on it: the card says "Since 2022" instead of "2022". */
   ongoing?: boolean;

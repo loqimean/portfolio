@@ -23,20 +23,19 @@ const eyebrow = [
   data-roles={p.roles.map(roleSlug).join(' ')}
 >
   <div class="pj-card-inner">
-    {p.image && (
-      <div class="pj-cover">
-        <Picture
-          src={p.image.src}
-          alt={p.image.alt}
-          formats={['avif', 'webp']}
-          widths={isProduct ? [640, 960, 1600] : [480, 720, 1200]}
-          sizes={isProduct
-            ? '(min-width: 1200px) 655px, calc(100vw - 88px)'
-            : '(min-width: 1200px) 352px, (min-width: 768px) 40vw, calc(100vw - 88px)'}
-          loading={isProduct ? 'eager' : 'lazy'}
-        />
-      </div>
-    )}
+    <div class="pj-cover">
+      <Picture
+        src={p.image.src}
+        alt={p.image.alt}
+        formats={['avif']}
+        fallbackFormat="webp"
+        widths={isProduct ? [640, 960, 1600] : [480, 720, 1200]}
+        sizes={isProduct
+          ? '(min-width: 1200px) 655px, calc(100vw - 88px)'
+          : '(min-width: 1200px) 352px, (min-width: 768px) 40vw, calc(100vw - 88px)'}
+        loading={isProduct ? 'eager' : 'lazy'}
+      />
+    </div>
 
     <div class="pj-body">
       <p class="pj-eyebrow">{eyebrow}</p>
