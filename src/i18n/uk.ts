@@ -17,6 +17,28 @@ export default {
     },
   },
   projects: "Проєкти",
+  projectsPage: {
+    title: "Проєкти",
+    subtitle: "Спроєктовано, створено, випущено",
+    intro: "Що я роблю для себе й для клієнтів.",
+    filterLabel: "Фільтр за роллю",
+    all: "Усі",
+    shown: "Показано {n} з {total}",
+    productsTitle: "Мої продукти",
+    projectsTitle: "Клієнтські проєкти",
+    role: "Роль",
+    stack: "Стек",
+    since: "З",
+    types: {
+      product: "Власний продукт",
+      client: "Клієнтський проєкт",
+      team: "Командний проєкт",
+    },
+    meta: {
+      title: "Проєкти й продукти",
+      description: "Застосунки та вебпроєкти, які я спроєктував, створив і випустив, а також продукти, які я продаю сам. Full-stack: від бази даних до інтерфейсу.",
+    },
+  },
   contact: "Контакти",
   contactTitle: "Давайте працювати разом",
   blog: {
@@ -54,6 +76,7 @@ export default {
   downloadCV: "Завантажити резюме",
   nav: {
     home: "Головна",
+    projects: "Проєкти",
     blog: "Блог",
     openSource: "Відкритий код",
   },

@@ -1,0 +1,24 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import type { Project } from '../data/projects';
+
+interface Props {
+  id: string;
+  title: string;
+  projects: Project[];
+  t: any;
+}
+
+const { id, title, projects, t } = Astro.props;
+---
+
+{projects.length > 0 && (
+  <section id={id} class="pj-section" aria-labelledby={`${id}-title`} data-project-section>
+    <h2 id={`${id}-title`} class="pj-section-title">{title}</h2>
+
+    {/* data-visible picks the column count, so a filtered list never leaves a gap */}
+    <div class="pj-list" data-project-list data-visible={projects.length}>
+      {projects.map(p => <ProjectCard project={p} t={t} />)}
+    </div>
+  </section>
+)}

@@ -1,0 +1,61 @@
+---
+import { Picture } from 'astro:assets';
+import { STATUSES, projectLink, roleSlug, type Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  t: any;
+}
+
+const { project: p, t } = Astro.props;
+const isProduct = p.type === 'product';
+const href = projectLink(p, 'projects_page');
+const eyebrow = [
+  t.projectsPage.types[p.type],
+  p.status && p.status !== 'live' && STATUSES[p.status],
+  p.year && (p.ongoing ? `${t.projectsPage.since} ${p.year}` : p.year),
+].filter(Boolean).join(' · ');
+---
+
+<article
+  id={p.slug}
+  class:list={['pj-card', isProduct ? 'pj-card--product' : 'pj-card--project']}
+  data-roles={p.roles.map(roleSlug).join(' ')}
+>
+  <div class="pj-card-inner">
+    <div class="pj-cover">
+      <Picture
+        src={p.image.src}
+        alt={p.image.alt}
+        formats={['avif']}
+        fallbackFormat="webp"
+        widths={isProduct ? [640, 960, 1600] : [480, 720, 1200]}
+        sizes={isProduct
+          ? '(min-width: 1200px) 655px, calc(100vw - 88px)'
+          : '(min-width: 1200px) 352px, (min-width: 768px) 40vw, calc(100vw - 88px)'}
+        loading={isProduct ? 'eager' : 'lazy'}
+      />
+    </div>
+
+    <div class="pj-body">
+      <p class="pj-eyebrow">{eyebrow}</p>
+      <h3 class="pj-name">{p.title}</h3>
+      <p class="pj-summary">{p.summary}</p>
+
+      <dl class="pj-facts">
+        <dt class="sr-only">{t.projectsPage.role}</dt>
+        <dd class="pj-roles">{p.roles.map(role => <span class="pj-role">{role}</span>)}</dd>
+        <dt class="sr-only">{t.projectsPage.stack}</dt>
+        <dd class="pj-stack">{p.stack.join(', ')}</dd>
+      </dl>
+
+      {href && p.url && (
+        <a class:list={['pj-link', { 'pj-link--button': isProduct }]} href={href} target="_blank" rel="noopener">
+          <span class:list={{ 'sr-only': !isProduct }}>{t.products.visit}</span>
+          {new URL(p.url).host.replace(/^www\./, '')}
+          <span class="pj-arrow icon-[humbleicons--arrow-right] size-5" aria-hidden="true"></span>
+        </a>
+      )}
+    </div>
+  </div>
+</article>

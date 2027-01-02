@@ -17,6 +17,28 @@ export default {
     },
   },
   projects: "Projects",
+  projectsPage: {
+    title: "Projects",
+    subtitle: "Designed, built & shipped",
+    intro: "What I build for myself and for clients.",
+    filterLabel: "Filter by role",
+    all: "All",
+    shown: "Showing {n} of {total}",
+    productsTitle: "My products",
+    projectsTitle: "Client projects",
+    role: "Role",
+    stack: "Stack",
+    since: "Since",
+    types: {
+      product: "Own product",
+      client: "Client project",
+      team: "Team project",
+    },
+    meta: {
+      title: "Projects and products",
+      description: "Apps and web projects I've designed, built and shipped, plus the products I sell myself. Full-stack work from the database to the interface.",
+    },
+  },
   contact: "Contact me",
   contactTitle: "Let's work togeeeether",
   blog: {
@@ -96,6 +118,7 @@ export default {
   },
   nav: {
     home: "Home",
+    projects: "Projects",
     blog: "Blog",
     openSource: "Open Source",
   },

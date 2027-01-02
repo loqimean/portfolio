@@ -1,0 +1,79 @@
+---
+import { roleSlug, type Role } from '../data/projects';
+
+interface Props {
+  roles: Role[];
+  /** Number of cards on the page. */
+  total: number;
+  t: any;
+}
+
+const { roles, total, t } = Astro.props;
+const shown = (n: number) => t.projectsPage.shown.replace('{n}', n).replace('{total}', total);
+---
+
+<div class="pj-filter" data-role-filter>
+  <div class="pj-filter-group" role="group" aria-label={t.projectsPage.filterLabel}>
+    <span class="pj-filter-label" aria-hidden="true">{t.projectsPage.role}</span>
+    <button type="button" class="pj-chip" data-role="" aria-pressed="true">{t.projectsPage.all}</button>
+    {roles.map(role => (
+      <button type="button" class="pj-chip" data-role={roleSlug(role)} aria-pressed="false">{role}</button>
+    ))}
+  </div>
+  <p class="pj-filter-status" role="status" data-role-status data-template={shown('{n}' as any)}>{shown(total)}</p>
+</div>
+
+<noscript>
+  <style is:inline>.pj-filter { display: none !important; }</style>
+</noscript>
+
+<script>
+  const filter = document.querySelector<HTMLElement>('[data-role-filter]');
+
+  if (filter) {
+    const buttons = [...filter.querySelectorAll<HTMLButtonElement>('button')];
+    const status = filter.querySelector<HTMLElement>('[data-role-status]')!;
+    const sections = [...document.querySelectorAll<HTMLElement>('[data-project-section]')];
+
+    /** Shows cards with `role`, or all of them for ''. */
+    const apply = (role: string) => {
+      let shown = 0;
+
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.dataset.role === role));
+      }
+
+      for (const section of sections) {
+        let shownInSection = 0;
+
+        for (const card of section.querySelectorAll<HTMLElement>('[data-roles]')) {
+          const match = !role || card.dataset.roles!.split(' ').includes(role);
+          card.hidden = !match;
+          if (match) shownInSection++;
+        }
+
+        section.hidden = shownInSection === 0;
+        section.querySelector<HTMLElement>('[data-project-list]')!.dataset.visible = String(shownInSection);
+        shown += shownInSection;
+      }
+
+      status.textContent = status.dataset.template!.replace('{n}', String(shown));
+    };
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const role = button.dataset.role!;
+        apply(role);
+
+        // Keep the choice in the URL so a filtered view can be shared
+        const url = new URL(location.href);
+        if (role) url.searchParams.set('role', role);
+        else url.searchParams.delete('role');
+        history.replaceState(history.state, '', url);
+      });
+    }
+
+    const fromUrl = new URLSearchParams(location.search).get('role');
+    if (fromUrl && buttons.some(b => b.dataset.role === fromUrl)) apply(fromUrl);
+  }
+</script>

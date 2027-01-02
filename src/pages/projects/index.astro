@@ -1,0 +1,40 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectSection from '../../components/ProjectSection.astro';
+import RoleFilter from '../../components/RoleFilter.astro';
+import { usedRoles, visibleProjects } from '../../data/projects';
+import { getTranslations, DEFAULT_LANGUAGE } from '../../i18n/translations';
+
+const t = getTranslations(DEFAULT_LANGUAGE);
+const all = visibleProjects();
+const products = all.filter(p => p.type === 'product');
+const projects = all.filter(p => p.type !== 'product');
+---
+
+<Layout
+  title={`${t.projectsPage.meta.title} | ${t.name}`}
+  metaDescription={t.projectsPage.meta.description}
+  prose={false}
+>
+  <main>
+
+    <!-- ── Hero (shared with the Open Source page) ──────── -->
+    <section class="os-hero pj-hero">
+      <div class="os-hero-inner pj-wide">
+        <p class="pj-hero-eyebrow">{t.projectsPage.subtitle}</p>
+        <h1 class="os-title pj-title">{t.projectsPage.title}</h1>
+        <p class="pj-hero-intro">{t.projectsPage.intro}</p>
+      </div>
+    </section>
+
+    <div class="os-content pj-content">
+      <div class="os-content-inner pj-wide">
+        {/* With one or two cards there is nothing worth filtering */}
+        {all.length > 2 && <RoleFilter roles={usedRoles(all)} total={all.length} t={t} />}
+
+        <ProjectSection id="my-products" title={t.projectsPage.productsTitle} projects={products} t={t} />
+        <ProjectSection id="client-projects" title={t.projectsPage.projectsTitle} projects={projects} t={t} />
+      </div>
+    </div>
+  </main>
+</Layout>

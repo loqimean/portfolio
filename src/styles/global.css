@@ -450,6 +450,135 @@
   .os-s2-link:hover .os-s2-arrow { @apply opacity-100 translate-x-1; }
 }
 
+/* ── Projects page (hero and wrapper extend the Open Source page) ───────── */
+
+@layer components {
+  .pj-wide    { @apply max-w-[1120px]; }
+  .pj-hero    { @apply px-6 md:px-10 pt-28 md:pt-30 pb-8 md:pb-10 font-sans; }
+  .pj-content { @apply pt-8 pb-20 md:pb-24 font-sans; }
+
+  .pj-hero-eyebrow { @apply text-xs font-bold uppercase tracking-[0.16em] text-white; }
+  .pj-title        { @apply text-[clamp(2rem,12.5vw,7.5rem)] mt-4 mb-0; }
+  .pj-hero-intro   { @apply mt-6 md:mt-8 pt-5 border-t border-white/25 text-[1.0625rem] leading-7 text-white; }
+
+  /* ── Role filter ───────────────────────────────────────── */
+  .pj-filter        { @apply flex flex-col md:flex-row md:items-center md:justify-between gap-x-6 gap-y-3; }
+  .pj-filter-group  { @apply flex flex-wrap items-center gap-2; }
+  .pj-filter-label  { @apply w-full md:w-auto md:mr-2 text-sm font-bold text-neutral-black dark:text-white; }
+  .pj-filter-status { @apply shrink-0 text-sm text-neutral-600 dark:text-neutral-400 tabular-nums; }
+
+  .pj-chip {
+    @apply h-11 md:h-10 px-4 rounded-full bg-[#f0f0f0] dark:bg-[#262626] text-sm font-bold
+           text-neutral-700 dark:text-neutral-300 cursor-pointer transition-colors duration-150;
+  }
+
+  .pj-chip[aria-pressed="true"] { @apply bg-neutral-black text-white dark:bg-white dark:text-neutral-black; }
+
+  /* ── Sections ──────────────────────────────────────────── */
+  .pj-section { @apply pt-12 scroll-mt-28; }
+  .pj-section:not([hidden]) ~ .pj-section { @apply pt-18 md:pt-24; }
+
+  .pj-section-title {
+    @apply mb-6 md:mb-8 text-2xl md:text-[1.75rem] leading-tight font-bold text-neutral-black dark:text-white;
+  }
+
+  .pj-list { @apply grid gap-10 md:gap-12; }
+
+  /* ── Card: stacked by default, side by side when it has the room ── */
+  .pj-card                   { @apply relative min-w-0 scroll-mt-28; }
+  .pj-card--project          { @apply @container; }
+  .pj-card-inner             { @apply flex flex-col h-full; }
+  .pj-cover                  { @apply overflow-hidden; }
+  .pj-cover img              { @apply block w-full h-full object-cover; }
+  .pj-body                   { @apply flex flex-col flex-1 min-w-0 items-start wrap-break-word; }
+
+  .pj-eyebrow { @apply text-xs leading-4 font-bold uppercase tracking-[0.12em] text-neutral-600 dark:text-neutral-400; }
+  .pj-name    { @apply mt-2 text-2xl leading-[1.25] font-bold text-neutral-black dark:text-white; }
+  .pj-summary { @apply mt-3 text-base leading-[1.6] text-pretty text-neutral-600 dark:text-neutral-400; }
+  .pj-facts   { @apply mt-5 mb-6; }
+  .pj-roles   { @apply flex flex-wrap gap-1.5; }
+  .pj-stack   { @apply mt-3 text-sm leading-[1.55] text-neutral-600 dark:text-neutral-400; }
+
+  .pj-role {
+    @apply px-2 py-1 rounded-md bg-[#f0f0f0] dark:bg-[#262626] text-[0.8125rem] leading-[1.125rem] font-bold
+           text-neutral-700 dark:text-neutral-300 whitespace-nowrap;
+  }
+
+  a.pj-link {
+    @apply inline-flex items-center gap-1.5 mt-auto text-[0.9375rem] leading-6 font-bold
+           text-neutral-black dark:text-white;
+
+    /* The whole card is the target, with one tab stop */
+    &::after { content: ""; @apply absolute inset-0 rounded-2xl; }
+  }
+
+  .pj-arrow { @apply shrink-0 -rotate-45; }
+
+  /* Client and team projects: no box, the cover carries the colour */
+  .pj-card--project {
+    .pj-cover { @apply aspect-4/3 rounded-2xl; }
+    .pj-body  { @apply pt-5; }
+
+    @container (min-width: 560px) {
+      .pj-card-inner { @apply grid grid-cols-[5fr_7fr] gap-8 items-center; }
+      .pj-body       { @apply pt-0; }
+      .pj-link       { @apply mt-0; }
+    }
+  }
+
+  /* Own products: a full-width panel */
+  .pj-card--product {
+    @apply rounded-3xl overflow-hidden bg-(--card-bg) dark:bg-[#1e1e1e];
+
+    .pj-cover   { @apply aspect-16/10; }
+    .pj-body    { @apply p-6 md:p-10; }
+    .pj-name    { @apply text-[2rem] md:text-[2.5rem] leading-[1.15]; }
+    .pj-role    { @apply bg-white dark:bg-[#2c2c2c]; }
+
+    .pj-link::after { @apply rounded-3xl; }
+  }
+
+  a.pj-link--button {
+    @apply justify-center w-full sm:w-auto h-11 px-5 rounded-full bg-neutral-black text-white no-underline
+           transition-colors duration-150 dark:bg-white dark:text-neutral-black;
+  }
+
+  @media (min-width: 1200px) {
+    .pj-list[data-visible] { @apply grid-cols-3 gap-x-8; }
+    .pj-list[data-visible="1"],
+    #my-products .pj-list  { @apply grid-cols-1; }
+    .pj-list[data-visible="2"] { @apply grid-cols-2; }
+
+    /* Tags line up across a row, whatever the text length */
+    .pj-list:not([data-visible="1"]) > .pj-card--project .pj-summary { @apply flex-1; }
+    .pj-list:not([data-visible="1"]) > .pj-card--project .pj-stack   { @apply min-h-[2lh]; }
+
+    .pj-card--product .pj-card-inner { @apply grid grid-cols-[7fr_5fr]; }
+    .pj-card--product .pj-cover      { @apply aspect-auto min-h-full; }
+    .pj-card--product .pj-body       { @apply justify-center; }
+    .pj-card--product .pj-link       { @apply mt-0; }
+  }
+
+  /* ── States ────────────────────────────────────────────── */
+  .pj-chip:focus-visible       { @apply outline-2 outline-offset-2 outline-neutral-black dark:outline-white; }
+  a.pj-link:focus-visible      { @apply outline-none; }
+  .pj-card:has(.pj-link:focus-visible) {
+    @apply rounded-2xl outline-2 outline-offset-4 outline-neutral-black dark:outline-white;
+  }
+  .pj-card--product:has(.pj-link:focus-visible) { @apply rounded-3xl; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pj-chip[aria-pressed="false"]:hover       { @apply bg-neutral-200 dark:bg-[#333]; }
+    .pj-card:hover .pj-link:not(.pj-link--button) { @apply underline underline-offset-4; }
+    .pj-card:hover .pj-link--button            { @apply bg-black no-underline dark:bg-neutral-200; }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .pj-cover img             { transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .pj-card:hover .pj-cover img { transform: scale(1.025); }
+  }
+}
+
 /* ── Blog index page ─────────────────────────────────────────────────────── */
 
 @layer components {
